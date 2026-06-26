@@ -1,0 +1,123 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-glow: var(--glow);
+  --color-rose: var(--rose);
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.16 0.04 280);
+  --foreground: oklch(0.96 0.01 300);
+  --card: oklch(0.21 0.05 282);
+  --card-foreground: oklch(0.96 0.01 300);
+  --popover: oklch(0.21 0.05 282);
+  --popover-foreground: oklch(0.96 0.01 300);
+  --primary: oklch(0.72 0.18 305);
+  --primary-foreground: oklch(0.15 0.04 280);
+  --secondary: oklch(0.28 0.06 285);
+  --secondary-foreground: oklch(0.96 0.01 300);
+  --muted: oklch(0.24 0.04 282);
+  --muted-foreground: oklch(0.72 0.04 290);
+  --accent: oklch(0.78 0.16 25);
+  --accent-foreground: oklch(0.15 0.04 280);
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.32 0.05 285 / 60%);
+  --input: oklch(0.28 0.05 285);
+  --ring: oklch(0.72 0.18 305);
+  --glow: oklch(0.68 0.22 300);
+  --rose: oklch(0.82 0.12 15);
+
+  --gradient-hero: radial-gradient(ellipse 80% 60% at 50% 0%, oklch(0.35 0.18 295 / 0.55), transparent 60%),
+                   radial-gradient(ellipse 60% 50% at 90% 40%, oklch(0.45 0.18 340 / 0.35), transparent 70%),
+                   radial-gradient(ellipse 50% 60% at 10% 80%, oklch(0.4 0.2 260 / 0.4), transparent 65%);
+  --gradient-text: linear-gradient(120deg, oklch(0.96 0.02 300) 0%, oklch(0.78 0.16 320) 40%, oklch(0.82 0.14 25) 100%);
+  --gradient-border: linear-gradient(135deg, oklch(0.72 0.18 305 / 0.6), oklch(0.78 0.16 25 / 0.4));
+  --shadow-glow: 0 0 40px oklch(0.68 0.22 300 / 0.35), 0 0 80px oklch(0.68 0.22 300 / 0.15);
+  --shadow-card: 0 20px 60px -20px oklch(0.1 0.05 280 / 0.8);
+}
+
+.dark {
+  --background: oklch(0.16 0.04 280);
+  --foreground: oklch(0.96 0.01 300);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(circle at 20% 10%, oklch(0.3 0.15 290 / 0.25), transparent 50%),
+      radial-gradient(circle at 80% 80%, oklch(0.3 0.15 340 / 0.18), transparent 55%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; }
+}
+
+@utility text-gradient {
+  background-image: var(--gradient-text);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@utility surface-card {
+  background: linear-gradient(180deg, oklch(0.22 0.05 285 / 0.7), oklch(0.18 0.04 282 / 0.7));
+  border: 1px solid oklch(0.4 0.08 295 / 0.3);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-card);
+}
+
+@utility glow-ring {
+  box-shadow: var(--shadow-glow);
+}
+
+@utility starfield {
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, white, transparent),
+    radial-gradient(1px 1px at 60% 70%, oklch(0.9 0.1 320), transparent),
+    radial-gradient(1px 1px at 80% 20%, white, transparent),
+    radial-gradient(2px 2px at 40% 80%, oklch(0.85 0.12 20), transparent),
+    radial-gradient(1px 1px at 90% 50%, white, transparent),
+    radial-gradient(1px 1px at 10% 60%, oklch(0.9 0.1 280), transparent);
+  background-size: 600px 600px;
+  background-repeat: repeat;
+  opacity: 0.4;
+}
