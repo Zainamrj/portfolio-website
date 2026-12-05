@@ -53,7 +53,7 @@ function Home() {
             Get in touch
           </Link>
           <a
-            href="/Zaina-Meraj-CV.pdf"
+            href="/Resume.pdf"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/40 px-5 py-2.5 text-sm font-medium backdrop-blur transition hover:bg-secondary"
