@@ -79,7 +79,7 @@ function About() {
             <div>
               <dt className="text-muted-foreground">CV</dt>
               <dd>
-                <a href="/Zaina-Meraj-CV.pdf" target="_blank" rel="noreferrer" className="hover:text-foreground underline underline-offset-2">
+                <a href="/Resume.pdf" target="_blank" rel="noreferrer" className="hover:text-foreground underline underline-offset-2">
                   Download PDF
                 </a>
               </dd>
