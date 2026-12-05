@@ -116,7 +116,7 @@ function Footer() {
       <div className="mt-3 flex justify-center gap-4 text-xs">
         <a href="https://github.com/Zainamrj" target="_blank" rel="noreferrer" className="hover:text-foreground transition">GitHub</a>
         <a href="https://www.linkedin.com/in/zaina-meraj-933903249/" target="_blank" rel="noreferrer" className="hover:text-foreground transition">LinkedIn</a>
-        <a href="/Zaina-Meraj-CV.pdf" target="_blank" rel="noreferrer" className="hover:text-foreground transition">CV</a>
+        <a href="/Resume.pdf" target="_blank" rel="noreferrer" className="hover:text-foreground transition">CV</a>
       </div>
     </footer>
   );
